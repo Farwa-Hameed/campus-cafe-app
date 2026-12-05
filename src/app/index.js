@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, FlatList, StyleSheet, SafeAreaView } from 'react-native';
+import { Text, FlatList, StyleSheet, SafeAreaView } from 'react-native';
+import MenuCard from '../components/MenuCard';
 
 const MENU_ITEMS = [
   { id: '1', name: 'Chicken Biryani', price: 250, details: 'Spicy single plate with raita' },
@@ -13,7 +14,6 @@ export default function MenuScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.cafeTitle}>GCUF Campus Cafe</Text>
-
       <Text style={styles.countText}>
         {MENU_ITEMS.length} items on the menu
       </Text>
@@ -22,9 +22,11 @@ export default function MenuScreen() {
         data={MENU_ITEMS}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.simpleRow}>
-            <Text style={styles.itemText}>{item.name} - Rs. {item.price}</Text>
-          </View>
+          <MenuCard
+            name={item.name}
+            price={item.price}
+            details={item.details}
+          />
         )}
         ListEmptyComponent={
           <Text style={styles.emptyText}>No items found</Text>
@@ -53,16 +55,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#388E3C',
     marginBottom: 15,
-  },
-  simpleRow: {
-    padding: 12,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    marginBottom: 10,
-  },
-  itemText: {
-    fontSize: 16,
-    color: '#333',
   },
   emptyText: {
     textAlign: 'center',
